@@ -156,8 +156,8 @@ export default defineComponent({
 .experience {
     max-width: 1100px;
     margin: 0 auto;
-    background: #fff;
-    border: 1px solid #e3e3e3;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 15px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
     overflow: clip;
@@ -166,7 +166,7 @@ export default defineComponent({
 .tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-bottom: 1px solid #e9e9e9;
+    border-bottom: 1px solid var(--color-border);
 }
 .tab {
     font: inherit;
@@ -174,8 +174,8 @@ export default defineComponent({
     padding: 12px;
     border: none;
     border-bottom: 3px solid transparent;
-    background: #fafafa;
-    color: #666;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -195,20 +195,20 @@ export default defineComponent({
 
 /* One color per group, also picked up by the details panel's tech tags */
 .internship {
-    --accent: rgb(93, 93, 241);
-    --accent-tint: #eeeefd;
-    --accent-text: #3d3db0;
+    --accent: var(--color-primary);
+    --accent-tint: var(--color-primary-tint);
+    --accent-text: var(--color-primary);
 }
 .campus {
-    --accent: #0f8f83;
-    --accent-tint: #e3f4f2;
-    --accent-text: #0b6b62;
+    --accent: var(--color-secondary);
+    --accent-tint: var(--color-secondary-tint);
+    --accent-text: var(--color-secondary-dark);
 }
 
 .timeline {
     list-style: none;
     padding: 12px;
-    border-right: 1px solid #e9e9e9;
+    border-right: 1px solid var(--color-border);
 }
 .entry {
     position: relative;
@@ -240,7 +240,7 @@ export default defineComponent({
     height: 10px;
     border: 2px solid var(--accent);
     border-radius: 50%;
-    background: #fff;
+    background: var(--color-surface);
 }
 .campus .entry::after {
     border-radius: 2px;
@@ -265,7 +265,7 @@ export default defineComponent({
     transition: background 0.2s ease;
 }
 .card:hover {
-    background: #f4f4f4;
+    background: var(--color-surface-muted);
 }
 .entry.active .card {
     background: var(--accent-tint);
@@ -278,7 +278,7 @@ export default defineComponent({
 }
 .card-company {
     font-weight: bold;
-    color: #222;
+    color: var(--color-text);
     line-height: 1.35;
 }
 .card-focus {
@@ -290,11 +290,11 @@ export default defineComponent({
     font-size: 0.8em;
 }
 .entry.active .card-focus {
-    background: #fff;
+    background: var(--color-surface);
 }
 .card-meta {
     font-size: 0.85em;
-    color: #666;
+    color: var(--color-text-muted);
 }
 
 .panel {
@@ -346,7 +346,7 @@ export default defineComponent({
     .panel.inline {
         margin: 4px 0 8px;
         padding: 16px;
-        border: 1px solid #e3e3e3;
+        border: 1px solid var(--color-border);
         border-radius: 10px;
     }
     /* The row above already shows this */

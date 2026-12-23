@@ -56,7 +56,7 @@ export default defineComponent({
 
 <template>
     <footer class="footer">
-        <SectionWrapper sectionId="footer" title="" bgColor="#f4f4f4">
+        <SectionWrapper sectionId="footer" title="" alt>
             <!-- Title and footnote -->
             <div class="footer-header">
                 <h2 class="footer-title">Contact Me!</h2>
@@ -144,7 +144,7 @@ export default defineComponent({
 
 <style scoped>
 .footer {
-    border-top: 2px solid #ddd;
+    border-top: 2px solid var(--color-border);
     text-align: center;
 }
 
@@ -154,14 +154,14 @@ export default defineComponent({
 
 .footer-title {
     font-size: 2.6em;
-    color: #333;
+    color: var(--color-text);
     margin: 0;
     margin-bottom: 10px;
 }
 
 .footer-subtitle {
     font-size: 1.1em;
-    color: #666;
+    color: var(--color-text-muted);
     margin: 5px 0 15px 0;
 }
 
@@ -173,14 +173,14 @@ export default defineComponent({
 }
 
 .social-icons {
-    color: rgb(94, 94, 118);
+    color: var(--color-icon);
 }
 
 .footer-body {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    color: #555;
+    color: var(--color-text-secondary);
 }
 
 .footer-text {
@@ -188,7 +188,7 @@ export default defineComponent({
 }
 
 .footer a {
-    color: #42a5f5;
+    color: var(--color-primary);
     text-decoration: none;
     font-weight: bold;
     border-radius: 2px;
@@ -215,7 +215,7 @@ export default defineComponent({
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #555;
+    color: var(--color-text-secondary);
     font-weight: bold;
 }
 
@@ -236,21 +236,21 @@ export default defineComponent({
 
 .commits-table th,
 .commits-table td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border);
     padding: 10px;
     text-align: center;
 }
 
 .commits-table th {
-    background: #f0f0f0;
+    background: var(--color-surface-muted);
     font-weight: bold;
 }
 
 .commits-table tr:nth-child(even) {
-    background: #fafafa;
+    background: var(--color-surface-muted);
 }
 
 .commits-table tr:hover {
-    background: #f1f1f1;
+    background: var(--color-primary-tint);
 }
 </style>

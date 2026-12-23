@@ -17,7 +17,7 @@ export default defineComponent({
 </script>
 
 <template>
-    <SectionWrapper sectionId="about" bgColor="#f3f4f6">
+    <SectionWrapper sectionId="about" alt>
         <div class="about-section">
             <img :src="about.portrait" alt="Portrait" class="portrait" />
             <div class="about-content">
@@ -56,13 +56,13 @@ export default defineComponent({
 .about-title {
     text-align: center;
     font-size: 3em;
-    color: #333;
+    color: var(--color-text);
     margin-bottom: 20px;
 }
 
 .about-paragraph {
     font-size: 1.2em;
-    color: #555;
+    color: var(--color-text-secondary);
     line-height: 1.8;
     text-align: justify;
 }

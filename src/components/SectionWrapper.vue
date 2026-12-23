@@ -8,10 +8,12 @@ export default defineComponent({
             type: String,
             default: '',
         },
-        bgColor: {
-            type: String,
-            default: '#f9f9f9',
+        /** Use the alternate background color */
+        alt: {
+            type: Boolean,
+            default: false,
         },
+        /** Content width within the section */
         isContentSize: {
             type: Boolean,
             default: true,
@@ -52,7 +54,7 @@ export default defineComponent({
 </script>
 
 <template>
-    <div class="section-wrapper" :id="sectionId" :style="{ backgroundColor: bgColor }">
+    <div :class="['section-wrapper', { alt }]" :id="sectionId">
         <div class="section-content" :style="{ width: contentWidth }">
             <h2 class="section-title" v-if="title">{{ title }}</h2>
             <slot></slot>
@@ -62,15 +64,19 @@ export default defineComponent({
 
 <style scoped>
 .section-wrapper {
+    background: var(--color-page);
     margin-bottom: 0px;
     padding: 20px;
     box-shadow: 0 2px rgba(0, 0, 0, 0.1);
+}
+.section-wrapper.alt {
+    background: var(--color-page-alt);
 }
 
 .section-title {
     text-align: center;
     font-size: 3em;
-    color: #333;
+    color: var(--color-text);
     margin-bottom: 20px;
 }
 

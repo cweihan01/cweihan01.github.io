@@ -335,12 +335,12 @@ export default defineComponent({
     font-weight: bold;
     margin-bottom: 20px;
     line-height: 90px;
-    color: #333;
+    color: var(--color-text);
 }
 
 .headline {
     font-size: 1.5em;
-    color: #555;
+    color: var(--color-text-secondary);
     margin-bottom: 20px;
 }
 
@@ -357,15 +357,15 @@ export default defineComponent({
 }
 
 .icons-container a:hover {
-    background-color: rgb(187, 205, 204);
+    background-color: var(--color-primary-tint);
 
     .social-icons {
-        color: rgb(57, 57, 149);
+        color: var(--color-primary);
     }
 }
 
 .social-icons {
-    color: rgb(94, 94, 118);
+    color: var(--color-icon);
 }
 
 .scroll-button {

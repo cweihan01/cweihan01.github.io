@@ -108,15 +108,15 @@ export default defineComponent({
 
 <style scoped>
 .skills-container {
-    color: black;
+    color: var(--color-text);
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     width: 100%;
     gap: 20px;
-    border: 1px solid #e3e3e3;
+    border: 1px solid var(--color-border);
     border-radius: 15px;
-    background: #fefcfc;
+    background: var(--color-surface);
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -125,7 +125,7 @@ export default defineComponent({
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background: #f4f4f4;
+    background: var(--color-surface-muted);
     padding: 15px 20px;
     border-radius: 15px 0 0 15px;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
@@ -163,12 +163,12 @@ export default defineComponent({
 
 .nav-item:hover,
 .nav-item.active {
-    background: #d1e8ff;
+    background: var(--color-primary-tint);
 }
 
 .category-icon {
     width: 50px;
-    color: #333;
+    color: var(--color-text);
 }
 
 .skills-list {
@@ -194,18 +194,18 @@ export default defineComponent({
 }
 
 .skill-name {
-    color: #333;
+    color: var(--color-text);
 }
 
 .skill-icon {
-    color: #42a5f5;
+    color: var(--color-primary);
     margin: auto;
 }
 
 .progress-bar {
     width: 100%;
     height: 10px;
-    background: #e0e0e0;
+    background: var(--color-border);
     border-radius: 5px;
     overflow: hidden;
     position: relative;
@@ -213,14 +213,14 @@ export default defineComponent({
 
 .progress {
     height: 100%;
-    background: linear-gradient(90deg, #42a5f5, #1e88e5);
+    background: var(--color-primary);
     border-radius: 5px;
     transition: width 0.4s ease;
 }
 
 .percentage {
     font-size: 0.85em;
-    color: #666;
+    color: var(--color-text-muted);
     text-align: right;
 }
 </style>

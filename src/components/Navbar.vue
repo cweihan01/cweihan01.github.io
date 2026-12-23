@@ -145,7 +145,7 @@ export default defineComponent({
 
 .nav-links li a {
     text-decoration: none;
-    color: #333;
+    color: var(--color-text);
     font-weight: 500;
     cursor: pointer;
 }
@@ -188,7 +188,7 @@ export default defineComponent({
 
     .nav-links li a {
         font-size: 1.2em;
-        color: #333;
+        color: var(--color-text);
     }
 }
 </style>

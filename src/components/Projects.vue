@@ -54,7 +54,7 @@ export default defineComponent({
 </script>
 
 <template>
-    <SectionWrapper sectionId="projects" title="Projects" bgColor="#f2f2f2">
+    <SectionWrapper sectionId="projects" title="Projects" alt>
         <div class="projects-container">
             <ProjectCard
                 v-for="(project, index) in projects"

@@ -37,15 +37,15 @@ export default defineComponent({
 .company {
     font-size: 1.6em;
     font-weight: bold;
-    color: #222;
+    color: var(--color-text);
     line-height: 1.3;
 }
 .role {
-    color: #444;
+    color: var(--color-text-secondary);
     margin-top: 4px;
 }
 .date {
-    color: #666;
+    color: var(--color-text-muted);
     font-size: 0.95em;
 }
 .techs {
@@ -59,20 +59,20 @@ export default defineComponent({
 .techs li {
     padding: 3px 10px;
     border-radius: 999px;
-    background: var(--accent-tint, #eeeefd);
-    color: var(--accent-text, #3d3db0);
+    background: var(--accent-tint, var(--color-primary-tint));
+    color: var(--accent-text, var(--color-primary));
     font-size: 0.85em;
 }
 .summary {
     margin-top: 18px;
 }
 .detail p {
-    color: #444;
+    color: var(--color-text-secondary);
 }
 .points {
     margin-top: 18px;
     padding-left: 20px;
-    color: #353535;
+    color: var(--color-text);
 }
 .points li + li {
     margin-top: 8px;

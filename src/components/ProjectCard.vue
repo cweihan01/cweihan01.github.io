@@ -190,7 +190,7 @@ export default defineComponent({
 
 <style scoped>
 .card {
-    background: #fff;
+    background: var(--color-surface);
     padding: 25px;
     border-radius: 15px;
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
@@ -240,12 +240,12 @@ export default defineComponent({
     gap: 6px !important;
 }
 .tech-badge {
-    background: #f9f9f9;
-    color: #333;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
     padding: 4px 8px;
     border-radius: 4px;
     font-size: 0.85em;
-    border: 1px solid #777777;
+    border: 1px solid var(--color-text-muted);
 }
 
 .languages-container {
@@ -261,24 +261,24 @@ export default defineComponent({
 }
 .language-name {
     font-weight: bold;
-    color: #333;
+    color: var(--color-text);
 }
 .progress-bar {
     width: 100%;
     height: 10px;
-    background: #e0e0e0;
+    background: var(--color-border);
     border-radius: 5px;
     overflow: hidden;
 }
 .progress {
     height: 100%;
-    background: linear-gradient(90deg, #42a5f5, #1e88e5);
+    background: var(--color-primary);
     transition: width 0.4s ease;
 }
 .percentage {
     text-align: right;
     font-size: 0.85em;
-    color: #666;
+    color: var(--color-text-muted);
 }
 
 .text-container {
@@ -287,21 +287,21 @@ export default defineComponent({
 .title {
     font-size: 1.7em;
     margin-bottom: 8px;
-    color: #333;
+    color: var(--color-text);
 }
 .caption {
     font-size: 1.1em;
-    color: #282828;
+    color: var(--color-text);
     margin-bottom: 12px;
 }
 .description {
     font-size: 1em;
-    color: #555;
+    color: var(--color-text-secondary);
     margin-bottom: 15px;
 }
 .date {
     font-style: italic;
-    color: #555;
+    color: var(--color-text-secondary);
     margin-bottom: 15px;
 }
 
@@ -312,9 +312,9 @@ export default defineComponent({
 }
 .btn {
     padding: 6px 12px;
-    border: 1px solid #333;
+    border: 1px solid var(--color-text);
     background: transparent;
-    color: #333;
+    color: var(--color-text);
     border-radius: 8px;
     text-decoration: none;
     display: inline-flex;
@@ -323,8 +323,8 @@ export default defineComponent({
     transition: background 0.3s ease, color 0.3s ease;
 }
 .btn:hover {
-    background: #333;
-    color: #fff;
+    background: var(--color-text);
+    color: var(--color-surface);
 }
 .icon {
     margin-right: 3px;
