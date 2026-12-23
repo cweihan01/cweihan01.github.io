@@ -1,50 +1,81 @@
-{
-    "categories": [
-        { "name": "all", "label": "All", "icon": "fas fa-globe" },
-        { "name": "language", "label": "Languages", "icon": "fas fa-terminal" },
-        { "name": "frontend", "label": "Frontend", "icon": "fas fa-code" },
-        { "name": "backend", "label": "Backend", "icon": "fas fa-server" },
-        { "name": "data", "label": "Data/ML", "icon": "fas fa-chart-line" },
-        { "name": "general", "label": "Tools", "icon": "fas fa-gear" }
-    ],
-    "skills": [
-        { "name": "Python", "icon": "fab fa-python", "category": "language", "proficiency": 90 },
-        { "name": "TypeScript", "icon": "fas fa-t", "category": "language", "proficiency": 85 },
-        { "name": "JavaScript", "icon": "fab fa-js", "category": "language", "proficiency": 85 },
-        { "name": "Go", "icon": "fab fa-golang", "category": "language", "proficiency": 75 },
-        { "name": "C++", "icon": "fas fa-c", "category": "language", "proficiency": 80 },
-        { "name": "C", "icon": "fas fa-c", "category": "language", "proficiency": 70 },
-        { "name": "HTML", "icon": "fab fa-html5", "category": "language", "proficiency": 85 },
-        { "name": "CSS", "icon": "fab fa-css3", "category": "language", "proficiency": 80 },
-        { "name": "SQL", "icon": "fas fa-table-list", "category": "language", "proficiency": 80 },
-        { "name": "Java", "icon": "fab fa-java", "category": "language", "proficiency": 70 },
-
-        { "name": "React.js", "icon": "fab fa-react", "category": "frontend", "proficiency": 90 },
-        { "name": "React Native", "icon": "fab fa-react", "category": "frontend", "proficiency": 85 },
-        { "name": "Next.js", "icon": "fas fa-n", "category": "frontend", "proficiency": 80 },
-        { "name": "Vue.js", "icon": "fab fa-vuejs", "category": "frontend", "proficiency": 70 },
-        { "name": "TanStack Query", "icon": "fas fa-database", "category": "frontend", "proficiency": 80 },
-
-        { "name": "FastAPI", "icon": "fas fa-bolt", "category": "backend", "proficiency": 90 },
-        { "name": "Django", "icon": "fas fa-d", "category": "backend", "proficiency": 85 },
-        { "name": "Flask", "icon": "fas fa-pepper-hot", "category": "backend", "proficiency": 80 },
-        { "name": "Node.js", "icon": "fab fa-node-js", "category": "backend", "proficiency": 75 },
-        { "name": "PostgreSQL", "icon": "fas fa-table", "category": "backend", "proficiency": 85 },
-        { "name": "MongoDB", "icon": "fas fa-file-code", "category": "backend", "proficiency": 80 },
-        { "name": "Firebase", "icon": "fas fa-fire", "category": "backend", "proficiency": 80 },
-        { "name": "Redis", "icon": "fas fa-bolt", "category": "backend", "proficiency": 75 },
-
-        { "name": "pandas", "icon": "fas fa-bars-staggered", "category": "data", "proficiency": 85 },
-        { "name": "NumPy", "icon": "fas fa-cubes", "category": "data", "proficiency": 70 },
-        { "name": "PyTorch", "icon": "fas fa-p", "category": "data", "proficiency": 65 },
-        { "name": "TensorFlow", "icon": "fas fa-t", "category": "data", "proficiency": 60 },
-
-        { "name": "Git", "icon": "fab fa-git", "category": "general", "proficiency": 85 },
-        { "name": "Docker", "icon": "fab fa-docker", "category": "general", "proficiency": 80 },
-        { "name": "Kubernetes", "icon": "fas fa-hexagon-nodes", "category": "general", "proficiency": 65 },
-        { "name": "AWS", "icon": "fab fa-aws", "category": "general", "proficiency": 75 },
-        { "name": "Ansible", "icon": "fas fa-a", "category": "general", "proficiency": 75 },
-        { "name": "Terraform", "icon": "fas fa-cubes", "category": "general", "proficiency": 70 },
-        { "name": "Postman", "icon": "fas fa-paper-plane", "category": "general", "proficiency": 75 }
-    ]
-}
+[
+    {
+        "name": "language",
+        "label": "Languages",
+        "skills": [
+            { "name": "Python", "icon": "fab fa-python" },
+            { "name": "TypeScript" },
+            { "name": "JavaScript", "icon": "fab fa-js" },
+            { "name": "C++" },
+            { "name": "C" },
+            { "name": "Go", "icon": "fab fa-golang" },
+            { "name": "Java", "icon": "fab fa-java" },
+            { "name": "SQL" },
+            { "name": "HTML", "icon": "fab fa-html5" },
+            { "name": "CSS", "icon": "fab fa-css3" }
+        ]
+    },
+    {
+        "name": "frontend",
+        "label": "Frontend",
+        "skills": [
+            { "name": "React", "icon": "fab fa-react" },
+            { "name": "React Native", "icon": "fab fa-react" },
+            { "name": "Next.js" },
+            { "name": "Vue.js", "icon": "fab fa-vuejs" },
+            { "name": "Tailwind CSS", "icon": "fab fa-tailwind-css" },
+            { "name": "TanStack Query" },
+            { "name": "Zod" },
+            { "name": "Vitest" },
+            { "name": "Jest" }
+        ]
+    },
+    {
+        "name": "backend",
+        "label": "Backend",
+        "skills": [
+            { "name": "FastAPI" },
+            { "name": "Flask" },
+            { "name": "Django" },
+            { "name": "Express.js" },
+            { "name": "Node.js", "icon": "fab fa-node-js" },
+            { "name": "Firebase" }
+        ]
+    },
+    {
+        "name": "database",
+        "label": "Databases",
+        "skills": [
+            { "name": "PostgreSQL" },
+            { "name": "MySQL" },
+            { "name": "MongoDB" },
+            { "name": "DynamoDB" },
+            { "name": "Redis" }
+        ]
+    },
+    {
+        "name": "data",
+        "label": "Data/ML",
+        "skills": [
+            { "name": "pandas" },
+            { "name": "NumPy" },
+            { "name": "PyTorch" },
+            { "name": "TensorFlow" }
+        ]
+    },
+    {
+        "name": "infrastructure",
+        "label": "Infrastructure",
+        "skills": [
+            { "name": "Git", "icon": "fab fa-git" },
+            { "name": "Docker", "icon": "fab fa-docker" },
+            { "name": "Kubernetes" },
+            { "name": "Linux/Unix", "icon": "fab fa-linux" },
+            { "name": "AWS", "icon": "fab fa-aws" },
+            { "name": "GCP" },
+            { "name": "Terraform" },
+            { "name": "Vault" },
+            { "name": "Ansible" }
+        ]
+    }
+]

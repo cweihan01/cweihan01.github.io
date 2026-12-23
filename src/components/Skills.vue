@@ -1,226 +1,141 @@
 <script lang="ts">
-import { defineComponent, type DirectiveBinding } from 'vue';
+import { defineComponent } from 'vue';
 import SectionWrapper from './SectionWrapper.vue';
-import { skills as skillsData } from '@/data';
-import type { Category, Skill } from '@/types/skill';
+import { skills } from '@/data';
 
 export default defineComponent({
-    name: "SkillsSection",
+    name: 'SkillsSection',
     components: {
         SectionWrapper,
     },
-    data(): {
-        selectedCategory: string;
-        intersected: Record<string, boolean>;
-        categories: Category[];
-        skills: Skill[];
-    } {
-        const { categories, skills } = skillsData;
+    data() {
         return {
-            selectedCategory: 'all',
-            intersected: {},
-            categories,
-            skills,
+            groups: skills,
+            /** Set once the section scrolls into view, which starts the chip animation. */
+            visible: false,
         };
     },
-    directives: {
-        /** Create v-intersect directive that updates intersected with new entry. */
-        intersect: {
-            mounted(
-                el: HTMLElement,
-                binding: DirectiveBinding<string>,
-            ) {
-                const categoryName = binding.value;
-                const obs = new IntersectionObserver(
-                    ([entry]) => {
-                        if (entry.isIntersecting) {
-                            (binding.instance as any).intersected[categoryName] = true;
-                            obs.unobserve(el);
-                        }
-                    },
-                    { threshold: 0.5 }
-                );
-                obs.observe(el);
+    mounted() {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    this.visible = true;
+                    observer.disconnect();
+                }
             },
-        },
-    },
-    watch: {
-        /** Reset intersected when tab changed. */
-        selectedCategory() {
-            this.intersected = {};
-        },
-    },
-    computed: {
-        /** Filter skills by selectedCategory and sort in descending proficiency level. */
-        filteredSkills(): Skill[] {
-            const skillsList =
-                this.selectedCategory === 'all'
-                    ? this.skills
-                    : this.skills.filter((skill) => skill.category === this.selectedCategory);
-
-            return skillsList.sort((a, b) => b.proficiency - a.proficiency);
-        },
+            { threshold: 0.3 }
+        );
+        observer.observe(this.$refs.list as Element);
     },
 });
 </script>
 
 <template>
     <SectionWrapper sectionId="skills" title="Skills">
-        <div class="skills-container">
-            <div class="nav-bar">
-                <div
-                    v-for="category in categories"
-                    :key="category.name"
-                    class="nav-item"
-                    :class="{ active: selectedCategory === category.name }"
-                    @click="selectedCategory = category.name"
-                >
-                    <fa-icon :icon="category.icon" size="2xl" class="category-icon" />
-                    <span>{{ category.label }}</span>
-                </div>
+        <dl ref="list" :class="['skills', { visible }]">
+            <div v-for="(group, row) in groups" :key="group.name" class="group">
+                <dt class="group-label">{{ group.label }}</dt>
+                <dd>
+                    <ul class="chips">
+                        <li
+                            v-for="(skill, column) in group.skills"
+                            :key="skill.name"
+                            class="chip"
+                            :style="{ animationDelay: `${row * 120 + column * 40}ms` }"
+                        >
+                            <fa-icon v-if="skill.icon" :icon="skill.icon" class="chip-icon" />
+                            {{ skill.name }}
+                        </li>
+                    </ul>
+                </dd>
             </div>
-
-            <div class="skills-list">
-                <div
-                    v-for="skill in filteredSkills"
-                    :key="`${selectedCategory}::${skill.name}`"
-                    class="skill-item"
-                >
-                    <div class="skill-info">
-                        <fa-icon :icon="skill.icon" size="2x" class="skill-icon" />
-                        <span class="skill-name">{{ skill.name }}</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div
-                            class="progress"
-                            v-intersect="skill.name"
-                            :style="{
-                                width: intersected[skill.name] ? skill.proficiency + '%' : '0%',
-                            }"
-                        ></div>
-                    </div>
-                    <span class="percentage">{{ skill.proficiency }}%</span>
-                </div>
-            </div>
-        </div>
+        </dl>
     </SectionWrapper>
 </template>
 
 <style scoped>
-.skills-container {
-    color: var(--color-text);
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 20px;
+.skills {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4px 24px;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 15px;
-    background: var(--color-surface);
-    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
 }
 
-.nav-bar {
+.group {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    padding: 16px 0;
+}
+.group + .group {
+    border-top: 1px solid var(--color-border);
+}
+
+.group-label {
+    /* Lines the label up with the first row of chips */
+    padding-top: 5px;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.chips {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: var(--color-surface-muted);
-    padding: 15px 20px;
-    border-radius: 15px 0 0 15px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
 }
 
-.nav-item {
+.chip {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background 0.3s ease;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--color-primary-tint);
+    color: var(--color-primary);
+    /* Hidden until the section scrolls into view */
+    opacity: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.visible .chip {
+    opacity: 1;
+    /* `backwards` hides a chip during its delay, then leaves transform free for hover */
+    animation: chip-in 0.4s ease backwards;
+}
+.chip:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes chip-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chip {
+        opacity: 1;
+        transition: none;
+    }
+    .visible .chip {
+        animation: none;
+    }
 }
 
 @media (max-width: 768px) {
-    .nav-bar {
-        flex-direction: row;
-        width: 100%;
-        overflow-x: auto;
-        border-radius: 15px;
-        gap: 5px;
+    .skills {
+        padding: 4px 14px;
     }
 
-    .nav-item {
-        display: flex;
-        gap: 5px;
-        padding: 10px;
+    .group {
+        grid-template-columns: 1fr;
+        gap: 6px;
     }
-
-    .category-icon {
-        transform: scale(0.8);
-    }
-}
-
-.nav-item:hover,
-.nav-item.active {
-    background: var(--color-primary-tint);
-}
-
-.category-icon {
-    width: 50px;
-    color: var(--color-text);
-}
-
-.skills-list {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    flex-grow: 1;
-}
-
-.skill-item {
-    display: grid;
-    grid-template-columns: 150px 1fr 50px;
-    align-items: center;
-    gap: 10px;
-}
-
-.skill-info {
-    display: grid;
-    grid-template-columns: 25% 75%;
-    align-items: center;
-    gap: 10px;
-}
-
-.skill-name {
-    color: var(--color-text);
-}
-
-.skill-icon {
-    color: var(--color-primary);
-    margin: auto;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 10px;
-    background: var(--color-border);
-    border-radius: 5px;
-    overflow: hidden;
-    position: relative;
-}
-
-.progress {
-    height: 100%;
-    background: var(--color-primary);
-    border-radius: 5px;
-    transition: width 0.4s ease;
-}
-
-.percentage {
-    font-size: 0.85em;
-    color: var(--color-text-muted);
-    text-align: right;
 }
 </style>

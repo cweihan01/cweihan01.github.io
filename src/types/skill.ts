@@ -2,18 +2,12 @@
 
 export interface Skill {
     name: string;
-    icon: string;
-    category: string;
-    proficiency: number;
+    /** Brand logo for the chip, if available. */
+    icon?: string;
 }
 
-export interface Category {
+export interface SkillCategory {
     name: string;
     label: string;
-    icon: string;
-}
-
-export interface SkillsData {
-    categories: Category[];
     skills: Skill[];
 }
