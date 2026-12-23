@@ -2,6 +2,9 @@
     {
         "title": "Software Engineer Intern",
         "company": "Salesforce",
+        "category": "internship",
+        "focus": "Infra",
+        "technologies": ["Go", "Python", "HashiCorp Vault"],
         "location": "San Francisco, CA",
         "startDate": "Jun 2026",
         "endDate": "Sep 2026",
@@ -15,6 +18,9 @@
     {
         "title": "Software Engineer Intern",
         "company": "Develop For Good",
+        "category": "internship",
+        "focus": "Mobile",
+        "technologies": ["React Native", "Expo", "Firebase"],
         "location": "Remote",
         "startDate": "May 2026",
         "endDate": "Aug 2026",
@@ -28,6 +34,9 @@
     {
         "title": "Software Engineer Intern",
         "company": "Commure",
+        "category": "internship",
+        "focus": "Full Stack",
+        "technologies": ["React", "TypeScript", "FastAPI", "SQLAlchemy"],
         "location": "Mountain View, CA",
         "startDate": "Jun 2025",
         "endDate": "Dec 2025",
@@ -41,6 +50,9 @@
     {
         "title": "Software Engineer Intern",
         "company": "Code for the Community",
+        "category": "internship",
+        "focus": "Mobile",
+        "technologies": ["React Native", "AWS Lambda", "API Gateway", "SNS"],
         "location": "San Francisco, CA",
         "startDate": "May 2025",
         "endDate": "Sep 2025",
@@ -53,6 +65,9 @@
     {
         "title": "Software Developer",
         "company": "Creative Labs",
+        "category": "campus",
+        "focus": "Mobile & Web",
+        "technologies": ["React Native", "Next.js", "FastAPI", "PostgreSQL"],
         "location": "UCLA",
         "startDate": "Apr 2025",
         "endDate": "Apr 2026",
@@ -65,6 +80,9 @@
     {
         "title": "Full Stack Developer",
         "company": "Orsulic Lab",
+        "category": "campus",
+        "focus": "Full Stack",
+        "technologies": ["Django", "React", "PostgreSQL", "Redis", "AWS"],
         "location": "UCLA",
         "startDate": "Sep 2024",
         "endDate": "Jun 2025",
@@ -78,6 +96,9 @@
     {
         "title": "Robotics Research Assistant",
         "company": "Sensing and Robotics for Infrastructure Lab",
+        "category": "campus",
+        "focus": "Robotics",
+        "technologies": ["ROS 2", "Python", "C++", "YOLOX"],
         "location": "UCLA",
         "startDate": "Dec 2024",
         "endDate": "May 2025",
@@ -90,6 +111,9 @@
     {
         "title": "Peer Learning Facilitator",
         "company": "Academic Advancement Program",
+        "category": "campus",
+        "focus": "Teaching",
+        "technologies": ["C++"],
         "location": "UCLA",
         "startDate": "Jan 2025",
         "endDate": "Jun 2025",
@@ -102,6 +126,8 @@
     {
         "title": "Data Consultant",
         "company": "Data Resolutions",
+        "category": "campus",
+        "focus": "Data",
         "location": "UCLA",
         "startDate": "Sep 2024",
         "endDate": "Jun 2025",
@@ -113,6 +139,9 @@
     {
         "title": "Frontend Developer",
         "company": "Association for Computing Machinery (ACM)",
+        "category": "campus",
+        "focus": "Frontend",
+        "technologies": ["Next.js"],
         "location": "UCLA",
         "startDate": "Apr 2024",
         "endDate": "Apr 2025",
@@ -125,6 +154,8 @@
     {
         "title": "Digital Transformation Intern",
         "company": "IMDA",
+        "category": "internship",
+        "focus": "AI & Strategy",
         "location": "Singapore",
         "startDate": "Jun 2024",
         "endDate": "Sep 2024",
@@ -137,6 +168,9 @@
     {
         "title": "DevSecOps Engineer Intern",
         "company": "DSTA",
+        "category": "internship",
+        "focus": "Infra",
+        "technologies": ["Docker", "Kubernetes", "Nginx", "Ansible"],
         "location": "Singapore",
         "startDate": "Jul 2023",
         "endDate": "Sep 2023",
@@ -150,6 +184,9 @@
     {
         "title": "Software Engineer Intern",
         "company": "HTX",
+        "category": "internship",
+        "focus": "Data & Web",
+        "technologies": ["Python", "React", "MongoDB", "Flask"],
         "location": "Singapore",
         "startDate": "Jan 2023",
         "endDate": "May 2023",
