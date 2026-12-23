@@ -104,6 +104,7 @@
 
 <script lang="ts">
 import { defineComponent, type DirectiveBinding, type PropType } from 'vue';
+import { useIsMobile } from '@/composables/useIsMobile';
 import type { Project } from '@/types/project';
 
 export default defineComponent({
@@ -118,15 +119,16 @@ export default defineComponent({
             required: true,
         },
     },
+    setup() {
+        return { isMobile: useIsMobile() };
+    },
     data(): {
         visible: boolean;
         intersected: Record<string, boolean>;
-        isMobile: boolean;
     } {
         return {
             visible: false,
             intersected: {},
-            isMobile: window.innerWidth < 768,
         };
     },
     computed: {
@@ -153,10 +155,6 @@ export default defineComponent({
                 year: 'numeric',
             }).format(date);
         },
-
-        onResize() {
-            this.isMobile = window.innerWidth < 768;
-        },
     },
     directives: {
         intersect: {
@@ -176,8 +174,6 @@ export default defineComponent({
         },
     },
     mounted() {
-        window.addEventListener('resize', this.onResize);
-
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -188,9 +184,6 @@ export default defineComponent({
             { threshold: 0.1 }
         );
         observer.observe(this.$el as Element);
-    },
-    beforeUnmount() {
-        window.removeEventListener('resize', this.onResize);
     },
 });
 </script>

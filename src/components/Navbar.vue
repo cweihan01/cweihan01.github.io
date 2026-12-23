@@ -26,21 +26,23 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import { useIsMobile } from '@/composables/useIsMobile';
 
 type SectionId = 'home' | 'about' | 'experience' | 'projects' | 'skills' | string;
 
 export default defineComponent({
     name: "Navbar",
+    setup() {
+        return { isMobile: useIsMobile() };
+    },
     data(): {
         menuOpen: boolean,
-        isMobile: boolean,
         shouldHideNavbar: boolean;
         forceHideNavbar: boolean;
         lastScrollY: number;
     } {
         return {
             menuOpen: false,
-            isMobile: window.innerWidth < 768,
             shouldHideNavbar: false,
             forceHideNavbar: false,
             lastScrollY: window.scrollY,
@@ -85,20 +87,13 @@ export default defineComponent({
             // If on mobile, close the menu after scrolling
             if (this.isMobile) this.menuOpen = false;
         },
-
-        // Checks whether to display mobile navbar when window is resized
-        handleResize(): void {
-            this.isMobile = window.innerWidth < 768;
-        },
     },
-    // Add event listeners for scroll and resize
+    // Add event listener for scroll
     mounted() {
         window.addEventListener('scroll', this.handleScroll);
-        window.addEventListener('resize', this.handleResize);
     },
     beforeUnmount() {
         window.removeEventListener('scroll', this.handleScroll);
-        window.removeEventListener('resize', this.handleResize);
     },
 });
 </script>
