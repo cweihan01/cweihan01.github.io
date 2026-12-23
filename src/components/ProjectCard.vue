@@ -1,3 +1,89 @@
+<script lang="ts">
+import { defineComponent, type DirectiveBinding, type PropType } from 'vue';
+import { useIsMobile } from '@/composables/useIsMobile';
+import type { Project } from '@/types/project';
+
+export default defineComponent({
+    name: 'ProjectCard',
+    props: {
+        project: {
+            type: Object as PropType<Project>,
+            required: true,
+        },
+        index: {
+            type: Number,
+            required: true,
+        },
+    },
+    setup() {
+        return { isMobile: useIsMobile() };
+    },
+    data(): {
+        visible: boolean;
+        intersected: Record<string, boolean>;
+    } {
+        return {
+            visible: false,
+            intersected: {},
+        };
+    },
+    computed: {
+        /** Turn languages (in bytes) to percentages (only keep top 3). */
+        langPercentages(): Record<string, string> {
+            const raw = this.project.languages || {};
+            const entries = Object.entries(raw);
+            const total = entries.reduce((sum, [, b]) => sum + b, 0);
+            if (total === 0) return {};
+            return Object.fromEntries(
+                entries
+                    .map(([lang, bytes]) => [lang, ((bytes / total) * 100).toFixed(1)])
+                    .slice(0, 3)
+            );
+        },
+    },
+    methods: {
+        formatDate(dateString?: string): string {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return new Intl.DateTimeFormat('en-US', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+            }).format(date);
+        },
+    },
+    directives: {
+        intersect: {
+            mounted(el: HTMLElement, binding: DirectiveBinding<string>) {
+                const lang = binding.value;
+                const obs = new IntersectionObserver(
+                    ([entry]) => {
+                        if (entry.isIntersecting) {
+                            (binding.instance as any).intersected[lang] = true;
+                            obs.unobserve(el);
+                        }
+                    },
+                    { threshold: 0.3 }
+                );
+                obs.observe(el);
+            },
+        },
+    },
+    mounted() {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    this.visible = true;
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.1 }
+        );
+        observer.observe(this.$el as Element);
+    },
+});
+</script>
+
 <template>
     <div :class="['card', { 'card-visible': visible }]">
         <div :class="['card-inner', { reverse: index % 2 === 1 }]">
@@ -101,92 +187,6 @@
         </div>
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent, type DirectiveBinding, type PropType } from 'vue';
-import { useIsMobile } from '@/composables/useIsMobile';
-import type { Project } from '@/types/project';
-
-export default defineComponent({
-    name: 'ProjectCard',
-    props: {
-        project: {
-            type: Object as PropType<Project>,
-            required: true,
-        },
-        index: {
-            type: Number,
-            required: true,
-        },
-    },
-    setup() {
-        return { isMobile: useIsMobile() };
-    },
-    data(): {
-        visible: boolean;
-        intersected: Record<string, boolean>;
-    } {
-        return {
-            visible: false,
-            intersected: {},
-        };
-    },
-    computed: {
-        /** Turn languages (in bytes) to percentages (only keep top 3). */
-        langPercentages(): Record<string, string> {
-            const raw = this.project.languages || {};
-            const entries = Object.entries(raw);
-            const total = entries.reduce((sum, [, b]) => sum + b, 0);
-            if (total === 0) return {};
-            return Object.fromEntries(
-                entries
-                    .map(([lang, bytes]) => [lang, ((bytes / total) * 100).toFixed(1)])
-                    .slice(0, 3)
-            );
-        },
-    },
-    methods: {
-        formatDate(dateString?: string): string {
-            if (!dateString) return 'N/A';
-            const date = new Date(dateString);
-            return new Intl.DateTimeFormat('en-US', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-            }).format(date);
-        },
-    },
-    directives: {
-        intersect: {
-            mounted(el: HTMLElement, binding: DirectiveBinding<string>) {
-                const lang = binding.value;
-                const obs = new IntersectionObserver(
-                    ([entry]) => {
-                        if (entry.isIntersecting) {
-                            (binding.instance as any).intersected[lang] = true;
-                            obs.unobserve(el);
-                        }
-                    },
-                    { threshold: 0.3 }
-                );
-                obs.observe(el);
-            },
-        },
-    },
-    mounted() {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    this.visible = true;
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.1 }
-        );
-        observer.observe(this.$el as Element);
-    },
-});
-</script>
 
 <style scoped>
 .card {

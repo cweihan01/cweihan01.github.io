@@ -1,29 +1,3 @@
-<template>
-    <nav :class="['navbar', { hide: shouldHideNavbar }]">
-        <div class="navbar-content">
-            <!-- Logo -->
-            <div class="logo" @click="scrollTo('home')">
-                <img src="/android-chrome-192x192.png" alt="Website logo" />
-            </div>
-
-            <!-- Mobile menu toggle button -->
-            <button class="menu-toggle" v-if="isMobile" @click="toggleMenu">
-                <fa-icon :icon="menuOpen ? 'fas fa-caret-down' : 'fa-solid fa-bars'" size="lg" />
-            </button>
-
-            <!-- Navigation Links (visible on desktop or when menu is toggled on mobile) -->
-            <Transition name="slide-fade">
-                <ul class="nav-links" v-if="!isMobile || menuOpen">
-                    <li><a @click="scrollTo('about')">About</a></li>
-                    <li><a @click="scrollTo('experience')">Experience</a></li>
-                    <li><a @click="scrollTo('projects')">Projects</a></li>
-                    <li><a @click="scrollTo('skills')">Skills</a></li>
-                </ul>
-            </Transition>
-        </div>
-    </nav>
-</template>
-
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { useIsMobile } from '@/composables/useIsMobile';
@@ -97,6 +71,32 @@ export default defineComponent({
     },
 });
 </script>
+
+<template>
+    <nav :class="['navbar', { hide: shouldHideNavbar }]">
+        <div class="navbar-content">
+            <!-- Logo -->
+            <div class="logo" @click="scrollTo('home')">
+                <img src="/android-chrome-192x192.png" alt="Website logo" />
+            </div>
+
+            <!-- Mobile menu toggle button -->
+            <button class="menu-toggle" v-if="isMobile" @click="toggleMenu">
+                <fa-icon :icon="menuOpen ? 'fas fa-caret-down' : 'fa-solid fa-bars'" size="lg" />
+            </button>
+
+            <!-- Navigation Links (visible on desktop or when menu is toggled on mobile) -->
+            <Transition name="slide-fade">
+                <ul class="nav-links" v-if="!isMobile || menuOpen">
+                    <li><a @click="scrollTo('about')">About</a></li>
+                    <li><a @click="scrollTo('experience')">Experience</a></li>
+                    <li><a @click="scrollTo('projects')">Projects</a></li>
+                    <li><a @click="scrollTo('skills')">Skills</a></li>
+                </ul>
+            </Transition>
+        </div>
+    </nav>
+</template>
 
 <style scoped>
 .navbar {

@@ -1,30 +1,3 @@
-<template>
-    <div class="home-page" id="home" ref="home">
-        <div class="custom-cursor" ref="cursor"></div>
-        <div class="scroll-catcher"></div>
-        <div class="intro-overlay">
-            <div class="intro-section">
-                <h1 class="name">{{ about.firstName + ' ' + about.lastName }}</h1>
-                <p class="headline">{{ about.headline }}</p>
-                <div class="icons-container">
-                    <a :href="about.linkedin" target="_blank" aria-label="LinkedIn">
-                        <fa-icon icon="fab fa-linkedin" size="3x" class="social-icons" />
-                    </a>
-                    <a :href="about.github" target="_blank" aria-label="GitHub">
-                        <fa-icon icon="fab fa-github" size="3x" class="social-icons" />
-                    </a>
-                    <a :href="about.email" target="_blank" aria-label="Email">
-                        <fa-icon icon="fas fa-envelope" size="3x" class="social-icons" />
-                    </a>
-                </div>
-            </div>
-        </div>
-        <button @click="scrollToBody" :class="['scroll-button', { bounce }]">
-            <fa-icon icon="fas fa-angles-down" size="2x" />
-        </button>
-    </div>
-</template>
-
 <script lang="ts">
 import { defineComponent } from 'vue';
 import p5 from 'p5';
@@ -225,6 +198,33 @@ export default defineComponent({
     },
 });
 </script>
+
+<template>
+    <div class="home-page" id="home" ref="home">
+        <div class="custom-cursor" ref="cursor"></div>
+        <div class="scroll-catcher"></div>
+        <div class="intro-overlay">
+            <div class="intro-section">
+                <h1 class="name">{{ about.firstName + ' ' + about.lastName }}</h1>
+                <p class="headline">{{ about.headline }}</p>
+                <div class="icons-container">
+                    <a :href="about.linkedin" target="_blank" aria-label="LinkedIn">
+                        <fa-icon icon="fab fa-linkedin" size="3x" class="social-icons" />
+                    </a>
+                    <a :href="about.github" target="_blank" aria-label="GitHub">
+                        <fa-icon icon="fab fa-github" size="3x" class="social-icons" />
+                    </a>
+                    <a :href="about.email" target="_blank" aria-label="Email">
+                        <fa-icon icon="fas fa-envelope" size="3x" class="social-icons" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <button @click="scrollToBody" :class="['scroll-button', { bounce }]">
+            <fa-icon icon="fas fa-angles-down" size="2x" />
+        </button>
+    </div>
+</template>
 
 <style scoped>
 .home-page {

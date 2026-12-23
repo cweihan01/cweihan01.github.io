@@ -1,17 +1,3 @@
-<template>
-    <SectionWrapper sectionId="about" bgColor="#f3f4f6">
-        <div class="about-section">
-            <img :src="about.portrait" alt="Portrait" class="portrait" />
-            <div class="about-content">
-                <h2 class="about-title">About Me</h2>
-                <p class="about-paragraph">
-                    {{ about.description }}
-                </p>
-            </div>
-        </div>
-    </SectionWrapper>
-</template>
-
 <script lang="ts">
 import { defineComponent } from 'vue';
 import SectionWrapper from './SectionWrapper.vue';
@@ -29,6 +15,20 @@ export default defineComponent({
     },
 });
 </script>
+
+<template>
+    <SectionWrapper sectionId="about" bgColor="#f3f4f6">
+        <div class="about-section">
+            <img :src="about.portrait" alt="Portrait" class="portrait" />
+            <div class="about-content">
+                <h2 class="about-title">About Me</h2>
+                <p class="about-paragraph">
+                    {{ about.description }}
+                </p>
+            </div>
+        </div>
+    </SectionWrapper>
+</template>
 
 <style scoped>
 .about-section {

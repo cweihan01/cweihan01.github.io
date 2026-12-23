@@ -1,3 +1,59 @@
+<script lang="ts">
+import { defineComponent } from 'vue';
+import SectionWrapper from './SectionWrapper.vue';
+import { fetchLatestCommits } from '@/api/github';
+import { about } from '@/data';
+import type { AboutInfo } from '@/types/about';
+import type { GithubCommit } from '@/types/github';
+
+export default defineComponent({
+    name: 'FooterSection',
+    components: {
+        SectionWrapper,
+    },
+    data(): {
+        about: AboutInfo;
+        showCommits: boolean;
+        commits: GithubCommit[];
+    } {
+        return {
+            about,
+            showCommits: false,
+            commits: [],
+        };
+    },
+    computed: {
+        lastUpdatedDatetime(): string | undefined {
+            // Use the date from the most recent commit
+            if (this.commits.length) {
+                return this.formatDate(this.commits[0].commit.author?.date);
+            }
+            return undefined;
+        },
+    },
+    async created() {
+        // Fetch the 10 most recent commits once component created
+        this.commits = await fetchLatestCommits(this.about.repoPath, 10);
+    },
+    methods: {
+        toggleCommits() {
+            this.showCommits = !this.showCommits;
+        },
+        formatDate(dateString?: string): string {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return new Intl.DateTimeFormat('en-US', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: 'numeric',
+            }).format(date);
+        },
+    },
+});
+</script>
+
 <template>
     <footer class="footer">
         <SectionWrapper sectionId="footer" title="" bgColor="#f4f4f4">
@@ -85,62 +141,6 @@
         </SectionWrapper>
     </footer>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import SectionWrapper from './SectionWrapper.vue';
-import { fetchLatestCommits } from '@/api/github';
-import { about } from '@/data';
-import type { AboutInfo } from '@/types/about';
-import type { GithubCommit } from '@/types/github';
-
-export default defineComponent({
-    name: 'FooterSection',
-    components: {
-        SectionWrapper,
-    },
-    data(): {
-        about: AboutInfo;
-        showCommits: boolean;
-        commits: GithubCommit[];
-    } {
-        return {
-            about,
-            showCommits: false,
-            commits: [],
-        };
-    },
-    computed: {
-        lastUpdatedDatetime(): string | undefined {
-            // Use the date from the most recent commit
-            if (this.commits.length) {
-                return this.formatDate(this.commits[0].commit.author?.date);
-            }
-            return undefined;
-        },
-    },
-    async created() {
-        // Fetch the 10 most recent commits once component created
-        this.commits = await fetchLatestCommits(this.about.repoPath, 10);
-    },
-    methods: {
-        toggleCommits() {
-            this.showCommits = !this.showCommits;
-        },
-        formatDate(dateString?: string): string {
-            if (!dateString) return 'N/A';
-            const date = new Date(dateString);
-            return new Intl.DateTimeFormat('en-US', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-                hour: 'numeric',
-                minute: 'numeric',
-            }).format(date);
-        },
-    },
-});
-</script>
 
 <style scoped>
 .footer {
