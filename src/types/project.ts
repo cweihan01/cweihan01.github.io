@@ -10,6 +10,8 @@ export interface ProjectLink {
 
 export interface ProjectData {
     title: string;
+    /** Shown as a large card above the grid of other projects. */
+    featured?: boolean;
     repoName?: string;
     caption?: string;
     description: string;

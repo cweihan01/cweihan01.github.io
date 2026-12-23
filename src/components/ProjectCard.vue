@@ -1,10 +1,19 @@
 <script lang="ts">
-import { defineComponent, type DirectiveBinding, type PropType } from 'vue';
+import { defineComponent, type PropType } from 'vue';
+import LanguageStripe from './LanguageStripe.vue';
+import ProjectLinks from './ProjectLinks.vue';
+import TechBadges from './TechBadges.vue';
 import { useIsMobile } from '@/composables/useIsMobile';
+import { formatDate } from '@/utils/formatDate';
 import type { Project } from '@/types/project';
 
 export default defineComponent({
     name: 'ProjectCard',
+    components: {
+        LanguageStripe,
+        ProjectLinks,
+        TechBadges,
+    },
     props: {
         project: {
             type: Object as PropType<Project>,
@@ -18,57 +27,10 @@ export default defineComponent({
     setup() {
         return { isMobile: useIsMobile() };
     },
-    data(): {
-        visible: boolean;
-        intersected: Record<string, boolean>;
-    } {
-        return {
-            visible: false,
-            intersected: {},
-        };
+    data() {
+        return { visible: false };
     },
-    computed: {
-        /** Turn languages (in bytes) to percentages (only keep top 3). */
-        langPercentages(): Record<string, string> {
-            const raw = this.project.languages || {};
-            const entries = Object.entries(raw);
-            const total = entries.reduce((sum, [, b]) => sum + b, 0);
-            if (total === 0) return {};
-            return Object.fromEntries(
-                entries
-                    .map(([lang, bytes]) => [lang, ((bytes / total) * 100).toFixed(1)])
-                    .slice(0, 3)
-            );
-        },
-    },
-    methods: {
-        formatDate(dateString?: string): string {
-            if (!dateString) return 'N/A';
-            const date = new Date(dateString);
-            return new Intl.DateTimeFormat('en-US', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-            }).format(date);
-        },
-    },
-    directives: {
-        intersect: {
-            mounted(el: HTMLElement, binding: DirectiveBinding<string>) {
-                const lang = binding.value;
-                const obs = new IntersectionObserver(
-                    ([entry]) => {
-                        if (entry.isIntersecting) {
-                            (binding.instance as any).intersected[lang] = true;
-                            obs.unobserve(el);
-                        }
-                    },
-                    { threshold: 0.3 }
-                );
-                obs.observe(el);
-            },
-        },
-    },
+    methods: { formatDate },
     mounted() {
         const observer = new IntersectionObserver(
             ([entry]) => {
@@ -96,34 +58,13 @@ export default defineComponent({
                     class="project-image"
                 />
 
-                <!-- Tech badges (desktop) -->
-                <div v-if="!isMobile" class="techs-container">
-                    <span v-for="(tech, i) in project.technologies" :key="i" class="tech-badge">
-                        {{ tech }}
-                    </span>
-                </div>
-
-                <!-- Languages progress bars (desktop) -->
-                <div
-                    class="languages-container"
-                    v-if="!isMobile && Object.keys(langPercentages).length"
-                >
-                    <div
-                        class="language-item"
-                        v-for="(percentage, lang) in langPercentages"
-                        :key="lang"
-                    >
-                        <span class="language-name">{{ lang }}</span>
-                        <div class="progress-bar">
-                            <div
-                                class="progress"
-                                v-intersect="lang"
-                                :style="{ width: intersected[lang] ? percentage + '%' : '0%' }"
-                            ></div>
-                        </div>
-                        <span class="percentage">{{ percentage }}%</span>
-                    </div>
-                </div>
+                <!-- Tech badges and languages (desktop) -->
+                <TechBadges v-if="!isMobile" :technologies="project.technologies" class="spaced" />
+                <LanguageStripe
+                    v-if="!isMobile && project.languages"
+                    :languages="project.languages"
+                    class="spaced languages"
+                />
             </div>
 
             <!-- Text side: title, caption, description, last updated, links -->
@@ -140,49 +81,15 @@ export default defineComponent({
                     Last updated: {{ formatDate(project.pushedAt) }}
                 </p>
 
-                <div class="links-container">
-                    <a v-if="project.repoLink" :href="project.repoLink" target="_blank" class="btn repo-btn">
-                        <fa-icon icon="fab fa-github" size="lg" class="icon" /> Repo
-                    </a>
-                    <div v-for="(link, idx) in project.links" :key="idx">
-                        <a :href="link.url" target="_blank" class="btn">
-                            <fa-icon
-                                :icon="link.icon || 'fas fa-arrow-up-right-from-square'"
-                                size="lg"
-                                class="icon"
-                            />
-                            {{ link.text }}
-                        </a>
-                    </div>
-                </div>
+                <ProjectLinks :project="project" />
 
                 <!-- Bottom of card on mobile, hidden on desktop -->
-                <div v-if="isMobile" class="techs-container">
-                    <span v-for="(tech, i) in project.technologies" :key="i" class="tech-badge">
-                        {{ tech }}
-                    </span>
-                </div>
-
-                <div
-                    class="languages-container"
-                    v-if="isMobile && Object.keys(langPercentages).length"
-                >
-                    <div
-                        class="language-item"
-                        v-for="(percentage, lang) in langPercentages"
-                        :key="lang"
-                    >
-                        <span class="language-name">{{ lang }}</span>
-                        <div class="progress-bar">
-                            <div
-                                class="progress"
-                                v-intersect="lang"
-                                :style="{ width: intersected[lang] ? percentage + '%' : '0%' }"
-                            ></div>
-                        </div>
-                        <span class="percentage">{{ percentage }}%</span>
-                    </div>
-                </div>
+                <TechBadges v-if="isMobile" :technologies="project.technologies" class="spaced" />
+                <LanguageStripe
+                    v-if="isMobile && project.languages"
+                    :languages="project.languages"
+                    class="spaced languages"
+                />
             </div>
         </div>
     </div>
@@ -233,52 +140,19 @@ export default defineComponent({
     max-height: 220px;
 }
 
-.techs-container {
+.spaced {
     margin-top: 12px;
-    display: flex !important;
-    flex-wrap: wrap;
-    gap: 6px !important;
 }
-.tech-badge {
-    background: var(--color-surface-muted);
-    color: var(--color-text);
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 0.85em;
-    border: 1px solid var(--color-text-muted);
-}
-
-.languages-container {
-    margin-top: 12px;
+/* A full-width bar with the legend under it, to suit the larger card */
+.languages {
     width: 100%;
+    justify-content: center;
 }
-.language-item {
-    display: grid;
-    grid-template-columns: 80px 1fr 50px;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 6px;
-}
-.language-name {
-    font-weight: bold;
-    color: var(--color-text);
-}
-.progress-bar {
-    width: 100%;
-    height: 10px;
-    background: var(--color-border);
-    border-radius: 5px;
-    overflow: hidden;
-}
-.progress {
-    height: 100%;
-    background: var(--color-primary);
-    transition: width 0.4s ease;
-}
-.percentage {
-    text-align: right;
-    font-size: 0.85em;
-    color: var(--color-text-muted);
+.languages :deep(.bar) {
+    width: 60%;
+    /* Side margins fill the line, keeping the legend below */
+    margin: 0 20%;
+    height: 8px;
 }
 
 .text-container {
@@ -303,31 +177,6 @@ export default defineComponent({
     font-style: italic;
     color: var(--color-text-secondary);
     margin-bottom: 15px;
-}
-
-.links-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-.btn {
-    padding: 6px 12px;
-    border: 1px solid var(--color-text);
-    background: transparent;
-    color: var(--color-text);
-    border-radius: 8px;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: background 0.3s ease, color 0.3s ease;
-}
-.btn:hover {
-    background: var(--color-text);
-    color: var(--color-surface);
-}
-.icon {
-    margin-right: 3px;
 }
 
 @media (max-width: 768px) {

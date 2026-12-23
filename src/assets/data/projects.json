@@ -1,6 +1,7 @@
 [
     {
         "title": "FLY Mobile App",
+        "featured": true,
         "startDate": "May 2026",
         "endDate": "Present",
         "description": "Fresh Lifelines for Youth (FLY) works with over 2,000 justice-impacted youth in the Bay Area. We built a mobile app so youth can access legal resources through gamified learning, connect with mentors, and track goals. Currently in beta testing, stay tuned!",
@@ -15,6 +16,7 @@
     },
     {
         "title": "MECA Mobile App",
+        "featured": true,
         "startDate": "May 2025",
         "endDate": "Sep 2025",
         "description": "The Middle East Children's Alliance (MECA) supports Palestinian families through aid and education, and works to raise awareness and promote meaningful solidarity with over 60,000 followers on social media. We developed a mobile app for followers to read stories, see events, shop merchandise, and donate to fundraisers. I built the backend systems for push notifications and serverless APIs on AWS Lambda, API Gateway, SNS, and S3. Check it out on the App Store and Google Play!",
@@ -65,6 +67,7 @@
     },
     {
         "title": "pill.ai",
+        "featured": true,
         "repoName": "pillpro",
         "caption": "LA Hacks 2024 - Healthcare Track Winner",
         "description": "pill.ai is an AI-powered platform that prevents prescription errors by verifying medication images and doctor-patient audio using Google's Gemini API. It empowers patients to take charge of their medication with a user-friendly dashboard, enhancing medication safety.",
