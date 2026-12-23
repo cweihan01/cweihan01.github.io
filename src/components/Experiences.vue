@@ -74,20 +74,9 @@ export default defineComponent({
                 experience.startDate === this.selected.startDate
             );
         },
-        async select(experience: Experience, event: MouseEvent) {
-            const card = event.currentTarget as HTMLElement;
+        select(experience: Experience) {
             this.expanded = this.isSelected(experience) ? !this.expanded : true;
             this.selection[this.category] = experience;
-
-            if (this.isMobile && !this.expanded) return;
-
-            // Wait for the old details to close so the scroll target is in its final place
-            await this.$nextTick();
-            const box = this.$refs.box as HTMLElement;
-            // On mobile, a role far down the list would open off screen if we scrolled to the top
-            const distance = card.getBoundingClientRect().top - box.getBoundingClientRect().top;
-            const target = this.isMobile && distance > window.innerHeight / 2 ? card : box;
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         },
     },
 });
@@ -95,7 +84,7 @@ export default defineComponent({
 
 <template>
     <SectionWrapper sectionId="experience" title="Experience">
-        <div ref="box" class="experience">
+        <div class="experience">
             <div class="tabs">
                 <button
                     v-for="group in groups"
@@ -124,7 +113,7 @@ export default defineComponent({
                                     isMobile ? isSelected(experience) && expanded : undefined
                                 "
                                 :aria-current="isSelected(experience) ? 'true' : undefined"
-                                @click="select(experience, $event)"
+                                @click="select(experience)"
                             >
                                 <span class="card-head">
                                     <span class="card-company">{{ experience.company }}</span>
@@ -171,8 +160,6 @@ export default defineComponent({
     border: 1px solid #e3e3e3;
     border-radius: 15px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
-    /* Leave room for the navbar when scrolling here */
-    scroll-margin-top: 70px;
     overflow: clip;
 }
 
@@ -276,7 +263,6 @@ export default defineComponent({
     border-radius: 8px;
     cursor: pointer;
     transition: background 0.2s ease;
-    scroll-margin-top: 80px;
 }
 .card:hover {
     background: #f4f4f4;
