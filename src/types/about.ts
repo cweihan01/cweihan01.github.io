@@ -9,7 +9,6 @@ export interface AboutInfo {
     previously: string[];
     location: string;
     summary: string;
-    emailText: string;
     email: string;
     linkedin: string;
     github: string;

@@ -68,7 +68,7 @@ export default defineComponent({
                     <a :href="about.github" target="_blank" aria-label="GitHub">
                         <fa-icon icon="fab fa-github" size="2x" class="social-icons" />
                     </a>
-                    <a :href="about.email" target="_blank" aria-label="Email">
+                    <a :href="`mailto:${about.email}`" target="_blank" aria-label="Email">
                         <fa-icon icon="fas fa-envelope" size="2x" class="social-icons" />
                     </a>
                 </div>

@@ -70,7 +70,7 @@ export default defineComponent({
                 <!-- Social links -->
                 <p class="footer-text text-md">
                     Contact me at
-                    <a :href="about.email" target="_blank">{{ about.emailText }}</a>
+                    <a :href="`mailto:${about.email}`" target="_blank">{{ about.email }}</a>
                 </p>
                 <div class="icons-container">
                     <a :href="about.linkedin" target="_blank" aria-label="LinkedIn">
