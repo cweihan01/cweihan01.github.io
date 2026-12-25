@@ -1,9 +1,13 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
+import PhotoFrame from './PhotoFrame.vue';
 import { about } from '@/data';
 
 export default defineComponent({
     name: 'HomePage',
+    components: {
+        PhotoFrame,
+    },
     data() {
         return {
             about,
@@ -74,7 +78,9 @@ export default defineComponent({
                 </div>
             </div>
 
-            <img :src="about.portrait" :alt="`${about.firstName} ${about.lastName}`" class="photo" />
+            <PhotoFrame class="photo">
+                <img :src="about.portrait" :alt="`${about.firstName} ${about.lastName}`" />
+            </PhotoFrame>
         </div>
 
         <button
@@ -194,11 +200,6 @@ export default defineComponent({
 
 .photo {
     width: clamp(200px, 26vw, 320px);
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 24px;
-    border: 6px solid var(--color-surface);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
 .scroll-button {
