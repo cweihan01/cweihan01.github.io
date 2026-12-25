@@ -12,7 +12,7 @@
     "github": "https://www.github.com/cweihan01",
     "portrait": "portrait.jpg",
     "gallery": [
-        { "src": "portrait.jpg", "alt": "Portrait by a lake" }
+        { "src": "gallery1.jpg", "alt": "Portrait by a lake" }
     ],
     "description": "I like writing code that serves communities, makes products smoother to use, and takes friction out of day-to-day operations. I have internship experience in full-stack product engineering, backend performance, and cloud and network infrastructure. Beyond work, I've taken the lead on engineering builds for nonprofits, worked on sensor fusion in a robotics research lab, and taught C++ as a Peer Learning Facilitator. When I'm not coding, I'm usually hunting for a new coffee spot, picking up pastries, or out playing Ultimate Frisbee!",
     "footnote": "I am currently looking for 2027 new grad opportunities! Currently based in Los Angeles, with a preference for the Bay Area and open to relocation.",
