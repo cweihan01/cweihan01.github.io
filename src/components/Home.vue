@@ -1,34 +1,12 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
-import p5 from 'p5';
 import { about } from '@/data';
-
-interface Particle {
-    x: number;
-    y: number;
-    diameter: number;
-    speedX: number;
-    speedY: number;
-    angle: number;
-    rotSpeed: number;
-    opacity: number;
-    move(): void;
-    display(s: p5): void;
-    checkEdges(s: p5): void;
-    lineTo?(other: Particle, s: p5): void;
-}
 
 export default defineComponent({
     name: 'HomePage',
-    beforeCreate() {
-        (p5 as any).disableFriendlyErrors = true; // disable console output from p5.js
-    },
     data() {
         return {
             about,
-            particles: [] as Particle[],
-            maxParticles: 50,
-            mouseLinkDist: 100,
             hasClicked: false, // whether scroll down button has been clicked
             bounce: false, // whether scroll down button has bounced yet
             bounceTimer: 0 as number,
@@ -43,151 +21,8 @@ export default defineComponent({
             }
             document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
         },
-        // p5 sketch
-        initSketch(container: HTMLElement) {
-            new p5((s: p5) => {
-                const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-                const resizeThreshold = 100;
-
-                // Initial canvas width and height
-                let lastW = window.innerWidth;
-                let lastH = window.innerHeight;
-
-                // Create canvas and seed particles
-                s.setup = () => {
-                    s.createCanvas(lastW * 1.2, lastH * 1.2).parent(container);
-
-                    for (let i = 0; i < this.maxParticles; i++) {
-                        this.particles.push(this.newParticle(s));
-                    }
-                };
-                s.draw = () => {
-                    const ctx = s.drawingContext;
-                    const topColor = '#a8c0d8';
-                    const bottomColor = '#f2f2f2';
-                    const grad = ctx.createLinearGradient(0, 0, 0, s.height);
-                    grad.addColorStop(0, topColor);
-                    grad.addColorStop(1, bottomColor);
-                    ctx.fillStyle = grad;
-                    ctx.fillRect(0, 0, s.width, s.height);
-
-                    this.particles.forEach((p, i) => {
-                        p.move();
-                        // Draw lines between close particles
-                        // for (let j = i + 1; j < this.particles.length; j++) {
-                        //     p.lineTo(this.particles[j], s);
-                        // }
-                        if (!isMobile) {
-                            const d = s.dist(p.x, p.y, s.mouseX, s.mouseY);
-                            if (d < this.mouseLinkDist) {
-                                s.stroke(
-                                    100,
-                                    200,
-                                    255,
-                                    s.map(d, 0, this.mouseLinkDist, 200, 0, false)
-                                );
-                                s.line(p.x, p.y, s.mouseX, s.mouseY);
-                            }
-                        }
-                        p.display(s);
-                        p.checkEdges(s);
-                    });
-                };
-                s.windowResized = () => {
-                    // s.resizeCanvas(window.innerWidth, window.innerHeight * 1.2);
-                    const w = window.innerWidth;
-                    const h = window.innerHeight;
-                    // If either dimension changed by more than threshold, resize
-                    if (
-                        Math.abs(w - lastW) > resizeThreshold ||
-                        Math.abs(h - lastH) > resizeThreshold
-                    ) {
-                        lastW = w;
-                        lastH = h;
-                        s.resizeCanvas(w * 1.2, h * 1.2, false);
-                    }
-                };
-                s.mouseClicked = () => {
-                    if (this.particles.length < 70) {
-                        this.particles.push(this.newParticle(s, s.mouseX, s.mouseY));
-                    }
-                };
-            });
-        },
-        // Factory for a single particle
-        newParticle(s: p5, x = s.random(s.width), y = s.random(s.height)): Particle {
-            return {
-                x,
-                y,
-                diameter: s.random(10, 15),
-                speedX: s.random(-1.5, 1.5),
-                speedY: s.random(-1.5, 1.5),
-                angle: s.random(0, s.TWO_PI),
-                rotSpeed: s.random(0.005, 0.03),
-                opacity: s.random(180, 255),
-                move() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                },
-                display(s) {
-                    const d =
-                        (s.sin(this.angle + s.PI / 2) * this.diameter) / 2 + this.diameter / 2;
-                    s.noStroke();
-                    s.fill(255, 255, 255, this.opacity);
-                    s.ellipse(this.x, this.y, d, d);
-                    this.angle += this.rotSpeed;
-                },
-                lineTo(other: Particle, s: p5) {
-                    const distToMouse = s.dist(this.x, this.y, s.mouseX, s.mouseY);
-                    const distToParticle = s.dist(this.x, this.y, other.x, other.y);
-                    if (distToMouse < 127) {
-                        s.stroke(0, 0, 255, 255 - 2 * distToMouse);
-                        s.line(this.x, this.y, s.mouseX, s.mouseY);
-                    }
-                    if (distToParticle < 127) {
-                        s.stroke(0, 0, 255, 255 - 2 * distToParticle);
-                        s.line(this.x, this.y, other.x, other.y);
-                    }
-                },
-                checkEdges(s: p5) {
-                    if (this.x > s.width + this.diameter) this.x = -this.diameter;
-                    if (this.x < -this.diameter) this.x = s.width + this.diameter;
-                    if (this.y > s.height + this.diameter) this.y = -this.diameter;
-                    if (this.y < -this.diameter) this.y = s.height + this.diameter;
-                },
-            };
-        },
     },
     mounted() {
-        const homeEl = this.$refs.home as HTMLElement;
-        const cursorEl = this.$refs.cursor as HTMLElement;
-
-        // Initialize background canvas
-        if (homeEl) this.initSketch(homeEl);
-
-        // Only display custom cursor within home page
-        const onMove = (e: MouseEvent) => {
-            cursorEl.style.top = e.clientY + 'px';
-            cursorEl.style.left = e.clientX + 'px';
-        };
-
-        // Inside the canvas, display custom cursor
-        const onEnter = () => {
-            homeEl.style.cursor = 'none';
-            cursorEl.style.display = 'block';
-            window.addEventListener('mousemove', onMove);
-        };
-
-        // Outside the canvas, display normal cursor
-        const onLeave = () => {
-            homeEl.style.cursor = '';
-            cursorEl.style.display = 'none';
-            window.removeEventListener('mousemove', onMove);
-        };
-
-        homeEl.addEventListener('mouseenter', onEnter);
-        homeEl.addEventListener('mouseleave', onLeave);
-
         // After 7s, if user still hasn't clicked, start bouncing the scroll down button
         this.bounceTimer = window.setTimeout(() => {
             if (!this.hasClicked) this.bounce = true;
@@ -200,27 +35,54 @@ export default defineComponent({
 </script>
 
 <template>
-    <div class="home-page" id="home" ref="home">
-        <div class="custom-cursor" ref="cursor"></div>
-        <div class="scroll-catcher"></div>
-        <div class="intro-overlay">
-            <div class="intro-section">
-                <h1 class="name">{{ about.firstName + ' ' + about.lastName }}</h1>
-                <p class="headline">{{ about.headline }}</p>
+    <div class="home-page" id="home">
+        <div class="hero">
+            <div class="intro">
+                <h1 class="name">Hi, I'm {{ about.firstName }}!</h1>
+                <div class="role">
+                    <span>{{ about.role }}</span>
+                    <ul class="focus">
+                        <li v-for="focus in about.focus" :key="focus">{{ focus }}</li>
+                    </ul>
+                </div>
+
+                <p class="summary">{{ about.summary }}</p>
+
+                <p class="facts">
+                    <span><fa-icon icon="fas fa-graduation-cap" /> {{ about.education }}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                        <fa-icon icon="fas fa-briefcase" /> Previously @
+                        <template v-for="(company, i) in about.previously" :key="company">
+                            <template v-if="i">, </template><strong>{{ company }}</strong>
+                        </template>
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span><fa-icon icon="fas fa-location-dot" /> {{ about.location }}</span>
+                </p>
+
                 <div class="icons-container">
                     <a :href="about.linkedin" target="_blank" aria-label="LinkedIn">
-                        <fa-icon icon="fab fa-linkedin" size="3x" class="social-icons" />
+                        <fa-icon icon="fab fa-linkedin" size="2x" class="social-icons" />
                     </a>
                     <a :href="about.github" target="_blank" aria-label="GitHub">
-                        <fa-icon icon="fab fa-github" size="3x" class="social-icons" />
+                        <fa-icon icon="fab fa-github" size="2x" class="social-icons" />
                     </a>
                     <a :href="about.email" target="_blank" aria-label="Email">
-                        <fa-icon icon="fas fa-envelope" size="3x" class="social-icons" />
+                        <fa-icon icon="fas fa-envelope" size="2x" class="social-icons" />
                     </a>
                 </div>
             </div>
+
+            <img :src="about.portrait" :alt="`${about.firstName} ${about.lastName}`" class="photo" />
         </div>
-        <button @click="scrollToBody" :class="['scroll-button', { bounce }]">
+
+        <button
+            type="button"
+            aria-label="Scroll to about"
+            :class="['scroll-button', { bounce }]"
+            @click="scrollToBody"
+        >
             <fa-icon icon="fas fa-angles-down" size="2x" />
         </button>
     </div>
@@ -228,94 +90,130 @@ export default defineComponent({
 
 <style scoped>
 .home-page {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
     position: relative;
-    /* background: linear-gradient(135deg, #e3f2fd, #bbdefb); */
-    text-align: center;
-    overflow: hidden;
+    padding: 90px 24px 110px;
+    /* A soft blue wash, strongest near the photo, fading into the page grey */
+    background:
+        radial-gradient(ellipse 60% 70% at 85% 35%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 95%, color-mix(in srgb, var(--color-secondary) 10%, transparent), transparent 70%),
+        var(--color-page-alt);
 }
 
-/* Fade to next section */
-.home-page::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 100px;
-    pointer-events: none;
-    background: linear-gradient(to bottom, rgba(168, 192, 216, 0) 0%, #f2f2f2 100%);
-}
-
-/* Disable default cursor on all elements on home page */
-.home-page * {
-    cursor: none !important;
-}
-
-/* Circular cursor on home page */
-.custom-cursor {
-    position: fixed;
-    width: 16px;
-    height: 16px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    pointer-events: none;
-    background: #fff;
-    transform: translate(-50%, -50%);
-    transition: background 0.2s ease;
-    z-index: 999;
-}
-
-/* On touchscreen, prevent scrolls from interacting with background */
-.scroll-catcher {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 5;
-    background: transparent;
-    touch-action: pan-y;
-}
-
-.intro-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+.hero {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    text-align: center;
-    pointer-events: none;
+    gap: 60px;
+    width: 100%;
+    max-width: 1100px;
+}
+.intro {
+    flex: 1;
 }
 
-.intro-section {
-    width: 80%;
-    padding: 20px;
-    pointer-events: auto;
+.name {
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: bold;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+.role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 10px;
+    font-size: 1.1em;
+    font-style: italic;
+    color: var(--color-text-muted);
+}
+
+.summary {
+    max-width: 36em;
+    margin-top: 16px;
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+}
+
+/* Same look as the focus tags on the experience timeline */
+.focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+.focus li {
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--color-primary-tint);
+    color: var(--color-primary);
+    font-size: 0.8em;
+    font-style: normal;
+    font-weight: bold;
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 18px;
+    font-size: 0.95em;
+    color: var(--color-text-muted);
+}
+.facts strong {
+    font-weight: bold;
+    color: var(--color-text-secondary);
+}
+
+.icons-container {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+}
+.icons-container a {
+    border-radius: 4px;
+}
+.icons-container a:hover {
+    background-color: var(--color-primary-tint);
+
+    .social-icons {
+        color: var(--color-primary);
+    }
+}
+.social-icons {
+    color: var(--color-icon);
+}
+
+.photo {
+    width: clamp(200px, 26vw, 320px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 6px solid var(--color-surface);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
 .scroll-button {
     position: absolute;
-    bottom: 50px;
+    bottom: 40px;
+    padding: 10px;
     background: transparent;
     border: none;
+    color: var(--color-text);
     cursor: pointer;
-    pointer-events: auto;
     transition: transform 0.3s ease;
-    z-index: 10;
 }
 .scroll-button:hover {
     transform: translateY(-12px);
 }
-
 @keyframes scrollBounce {
     0%,
     100% {
@@ -325,68 +223,34 @@ export default defineComponent({
         transform: translateY(-30px);
     }
 }
-
 .scroll-button.bounce {
     animation: scrollBounce 0.6s ease-out 3; /* 3 bounces */
 }
 
-.name {
-    font-size: 4.5em;
-    font-weight: bold;
-    margin-bottom: 20px;
-    line-height: 90px;
-    color: var(--color-text);
-}
-
-.headline {
-    font-size: 1.5em;
-    color: var(--color-text-secondary);
-    margin-bottom: 20px;
-}
-
-.icons-container {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-bottom: 30px;
-}
-
-.icons-container a {
-    border-radius: 4px;
-    z-index: 10;
-}
-
-.icons-container a:hover {
-    background-color: var(--color-primary-tint);
-
-    .social-icons {
-        color: var(--color-primary);
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column-reverse;
+        gap: 28px;
+        text-align: center;
+    }
+    .role,
+    .facts,
+    .focus,
+    .icons-container {
+        justify-content: center;
+    }
+    .summary {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .photo {
+        width: 160px;
     }
 }
 
-.social-icons {
-    color: var(--color-icon);
-}
-
-.scroll-button {
-    position: absolute;
-    bottom: 50px;
-    margin: auto;
-    padding: 10px;
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
-.scroll-button:hover {
-    transform: translateY(-12px);
-}
-
-/* Disable custom cursor on touch-only devices */
-@media (hover: none) {
-    .custom-cursor {
-        display: none !important;
+@media (prefers-reduced-motion: reduce) {
+    .scroll-button.bounce {
+        animation: none;
     }
 }
 </style>

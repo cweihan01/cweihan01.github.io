@@ -3,7 +3,12 @@
 export interface AboutInfo {
     firstName: string;
     lastName: string;
-    headline: string;
+    education: string;
+    role: string;
+    focus: string[];
+    previously: string[];
+    location: string;
+    summary: string;
     emailText: string;
     email: string;
     linkedin: string;
