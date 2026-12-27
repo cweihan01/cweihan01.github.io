@@ -77,7 +77,7 @@ export default defineComponent({
         <div class="navbar-content">
             <!-- Logo -->
             <div class="logo" @click="scrollTo('home')">
-                <img src="/android-chrome-192x192.png" alt="Website logo" />
+                <img src="/avatar.png" alt="Website logo" />
             </div>
 
             <!-- Mobile menu toggle button -->
