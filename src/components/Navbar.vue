@@ -1,11 +1,13 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { useIsMobile } from '@/composables/useIsMobile';
+import ScrollProgress from './ScrollProgress.vue';
 
 type SectionId = 'home' | 'about' | 'experience' | 'projects' | 'skills' | string;
 
 export default defineComponent({
     name: "Navbar",
+    components: { ScrollProgress },
     setup() {
         return { isMobile: useIsMobile() };
     },
@@ -96,6 +98,8 @@ export default defineComponent({
             </Transition>
         </div>
     </nav>
+    <!-- Shown only while the navbar is hidden, in the space it leaves at the top -->
+    <ScrollProgress :visible="shouldHideNavbar" />
 </template>
 
 <style scoped>
